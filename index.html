@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Blog de Animes</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f2f2f2;
+        }
+
+        header{
+            background:#8B0000;
+            color:white;
+            text-align:center;
+            padding:30px;
+            border-bottom:8px solid #1d4d8f;
+        }
+
+        /* Caixa para alinhar as duas imagens lado a lado */
+        .container-imagens {
+            display: flex;
+            justify-content: center;
+            gap: 15px; /* Espaço entre as duas fotos */
+            margin-top: 20px;
+        }
+
+        .logo{
+            width:80px;
+            height:80px;
+            border-radius:12px;
+            box-shadow:0 0 10px rgba(0,0,0,.4);
+            object-fit: cover;
+        }
+
+        .container{
+            width:90%;
+            max-width:950px;
+            margin:30px auto;
+        }
+
+        .post{
+            background:white;
+            padding:25px;
+            border-radius:12px;
+            margin-bottom:30px;
+            box-shadow:0 0 12px rgba(0,0,0,.15);
+        }
+
+        h2{
+            color:#8B0000;
+            margin-bottom:10px;
+            text-align: center;
+        }
+
+        .autor{
+            color:#555;
+            margin-bottom:20px;
+            font-style:italic;
+            text-align: center;
+        }
+
+        .bemvindo{
+            font-size:18px;
+            line-height:1.8;
+            margin-bottom:20px;
+            text-align: center;
+        }
+
+        .anime{
+            display:flex;
+            flex-direction: column;
+            align-items:center;
+            justify-content: center;
+            text-align: center;
+            gap:18px;
+            margin:25px 0;
+            padding:15px;
+            border-left:6px solid #1d4d8f;
+            background:#f8f8f8;
+            border-radius:8px;
+        }
+
+        .anime img{
+            width:80px;
+            height:80px;
+            object-fit:cover;
+            border-radius:10px;
+            border:3px solid #8B0000;
+        }
+
+        .anime h3{
+            color:#1d4d8f;
+            margin-bottom:8px;
+        }
+
+        .anime p {
+            text-align: center;
+        }
+
+        .favoritos-lista {
+            display: inline-block;
+            text-align: left;
+            margin: 0 auto 20px auto;
+            line-height: 2;
+            font-size: 18px;
+        }
+
+        .lista-container {
+            text-align: center;
+        }
+
+        /* NOVA SESSÃO DE REAÇÕES (ANIMAÇÕES) */
+        .reacoes-container {
+            text-align: center;
+            margin: 30px auto 10px auto;
+            padding-top: 10px;
+        }
+
+        .reacoes-titulo {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .botoes-reacao {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .btn-reacao {
+            background: #f8f8f8;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            padding: 10px 20px;
+            font-size: 22px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* Efeito de passar o mouse (Hover) */
+        .btn-reacao:hover {
+            transform: translateY(-5px) scale(1.1);
+            background: white;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        /* Cores específicas para cada botão ao focar/clicar */
+        .btn-joinha:hover {
+            border-color: #1d4d8f;
+            color: #1d4d8f;
+        }
+
+        .btn-coracao:hover {
+            border-color: #8B0000;
+            color: #8B0000;
+        }
+
+        /* Efeito dinâmico de clique por Javascript */
+        .btn-reacao.ativo-joinha {
+            background: #1d4d8f !important;
+            color: white !important;
+            border-color: #1d4d8f !important;
+            animation: pulo 0.4s ease;
+        }
+
+        .btn-reacao.ativo-coracao {
+            background: #8B0000 !important;
+            color: white !important;
+            border-color: #8B0000 !important;
+            animation: pulo 0.4s ease;
+        }
+
+        /* Animação de pulo ao clicar */
+        @keyframes pulo {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        footer{
+            background:#8B0000;
+            color:white;
+            text-align:center;
+            padding:20px;
+            margin-top:40px;
+            border-top:8px solid #1d4d8f;
+        }
+
+        @media(max-width:700px){
+            header h1{
+                font-size:30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🎌 Meu Blog de Animes 🎌</h1>
+        <p>Curiosidades, recomendações e novidades dos meus animes favoritos!</p>
+        
+        <!-- AS DUAS IMAGENS ALINHADAS NO HEADER -->
+        <div class="container-imagens">
+            <!-- Primeira imagem (Logo Anime Blog) -->
+            <img src="primeira-imagem.png" width="80px" height="80px" class="logo" alt="Logo do blog de animes 1">
+            
+            <!-- Segunda imagem (Capas dos Animes) -->
+            <img src="segunda-imagem.png" width="80px" height="80px" class="logo" alt="Logo do blog de animes 2">
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="post">
+            <h2>Meu Primeiro Post</h2>
+            <p class="autor">Por: <strong>Yuka Kisaki Falcão</strong></p>
+
+            <p class="bemvindo">
+                Oi! 😊<br>
+                Seja bem-vindo(a) ao meu blog!<br><br>
+                Aqui vou falar um pouco sobre alguns animes que eu gosto bastante. Tem ação, aventura, lutas incríveis e personagens muito legais. Espero que você goste das recomendações e talvez até descubra um anime novo para assistir!
+            </p>
+
+            <!-- ATTACK ON TITAN -->
+            <div class="anime">
+                <h3>Attack on Titan</h3>
+                <p>Esse foi um dos animes que mais me prenderam do começo ao fim. A história é cheia de mistérios e muita ação enquanto a humanidade tenta sobreviver aos Titãs.</p>
+            </div>
+
+            <!-- TOKYO REVENGERS -->
+            <div class="anime">
+                <h3>Tokyo Revengers</h3>
+                <p>Esse anime mistura luta, amizade e viagem no tempo. O personagem principal tenta mudar o passado para salvar as pessoas que ama. Achei a história muito diferente e emocionante.</p>
+            </div>
+
+            <!-- CHAINSAW MAN -->
+            <div class="anime">
+                <h3>Chainsaw Man</h3>
+                <p>É um anime cheio de ação e batalhas contra demônios. O Denji é um personagem engraçado e faz de tudo para realizar seus sonhos, mesmo passando por várias dificuldades.</p>
+            </div>
+
+            <!-- JUJUTSU KAISEN -->
+            <div class="anime">
+                <h3>JuJutsu Kaisen</h3>
+                <p>Um dos meus animes favoritos! Tem lutas incríveis, personagens muito legais e uma animação que ficou muito bonita. Vale muito a pena assistir.</p>
+            </div>
+
+            <h2 style="margin-top:40px;">Por que eu gosto de animes?</h2>
+            <p class="bemvindo">
+                Os animes conseguem contar histórias muito legais e emocionantes. Além das lutas, eles mostram amizade, coragem, trabalho em equipe e a importância de nunca desistir dos nossos objetivos.<br><br>
+                Cada anime tem um estilo diferente, então sempre tem algum que combina com cada pessoa.
+            </p>
+
+            <h2>Meus favoritos ⭐</h2>
+            <div class="lista-container">
+                <ul class="favoritos-lista">
+                    <li>⚔️ Attack on Titan</li>
+                    <li>👊 Jujutsu Kaisen</li>
+                    <li>🪚 Chainsaw Man</li>
+                    <li>🏍️ Tokyo Revengers</li>
+                </ul>
+            </div>
+            
+            <hr style="margin:40px 0; border: 1px solid #ddd;">
+
+            <p class="bemvindo">
+                Eu criei esse blog porque gosto muito de animes e queria compartilhar um pouco desse universo com outras pessoas. Aqui vou postar recomendações, curiosidades e falar sobre personagens que eu acho muito legais.
+            </p>
+
+            <!-- NOVA SEÇÃO INTERATIVA COM ANIMAÇÃO DE REAÇÕES -->
+            <div class="reacoes-container">
+                <p class="reacoes-titulo">O que você achou do post? Reaja aqui embaixo! 👇</p>
+                <div class="botoes-reacao">
+                    <button class="btn-reacao btn-joinha" onclick="reagir('joinha')">👍 <span id="qtd-joinha">0</span></button>
+                    <button class="btn-reacao btn-coracao" onclick="reagir('coracao')">💖 <span id="qtd-coracao">0</span></button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <h2 style="color:white;">Obrigado por visitar meu blog! 💖</h2>
+        <p style="margin-top:15px; font-size:18px;">Espero que você tenha gostado! Em breve vou trazer mais recomendações de animes e muitas curiosidades.</p>
+        <p style="margin-top:25px;">© 2026 • Blog criado por <strong>Yuka Kisaki Falcão</strong></p>
+    </footer>
+
+    <!-- SCRIPT JAVASCRIPT PARA FAZER O PULO E CONTADOR FUNCIONAREM -->
+    <script>
+        let contadores = { joinha: 0, coracao: 0 };
+
+        function reagir(tipo) {
+            contadores[tipo]++;
+            
+            if (tipo === 'joinha') {
+                const btn = document.querySelector('.btn-joinha');
